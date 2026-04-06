@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "odoo-mcp-server"
+version = "0.1.0"
+description = "Generic MCP server for Claude Code ↔ Odoo integration via JSON-RPC"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "aiohttp>=3.9.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/odoo_mcp"]
+
+[project.scripts]
+odoo-mcp-server = "odoo_mcp.server:main"
